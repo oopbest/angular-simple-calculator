@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="calculatorApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <!-- Using AngularJS version 1.5.11 -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.5.11/angular.min.js"></script>
+</head>
+<body ng-controller="CalculatorController as ctrl">
+    <div class="calculator-container">
+        <div class="calculator">
+            <div class="display">
+                <div class="previous-operand">{{ ctrl.previousOperand }} {{ ctrl.operation }}</div>
+                <div class="current-operand">{{ ctrl.currentOperand || '0' }}</div>
+            </div>
+            <div class="buttons">
+                <button class="span-2 btn-clear" ng-click="ctrl.clear()">AC</button>
+                <button class="btn-delete" ng-click="ctrl.delete()">DEL</button>
+                <button class="btn-operator" ng-click="ctrl.chooseOperation('÷')">÷</button>
+
+                <button class="btn-number" ng-click="ctrl.appendNumber('7')">7</button>
+                <button class="btn-number" ng-click="ctrl.appendNumber('8')">8</button>
+                <button class="btn-number" ng-click="ctrl.appendNumber('9')">9</button>
+                <button class="btn-operator" ng-click="ctrl.chooseOperation('x')">x</button>
+
+                <button class="btn-number" ng-click="ctrl.appendNumber('4')">4</button>
+                <button class="btn-number" ng-click="ctrl.appendNumber('5')">5</button>
+                <button class="btn-number" ng-click="ctrl.appendNumber('6')">6</button>
+                <button class="btn-operator" ng-click="ctrl.chooseOperation('-')">-</button>
+
+                <button class="btn-number" ng-click="ctrl.appendNumber('1')">1</button>
+                <button class="btn-number" ng-click="ctrl.appendNumber('2')">2</button>
+                <button class="btn-number" ng-click="ctrl.appendNumber('3')">3</button>
+                <button class="btn-operator" ng-click="ctrl.chooseOperation('+')">+</button>
+
+                <button class="btn-number" ng-click="ctrl.appendNumber('0')">0</button>
+                <button class="btn-number" ng-click="ctrl.appendNumber('.')">.</button>
+                <button class="btn-equals span-2" ng-click="ctrl.compute()">=</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
